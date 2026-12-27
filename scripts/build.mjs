@@ -6,6 +6,7 @@
 import { context } from 'esbuild';
 import { copyFileSync, mkdirSync, watch } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gradle, root } from './gradle.mjs';
 
 const watching = process.argv.includes('--watch');
@@ -15,6 +16,8 @@ const webroot = join(root, 'webroot');
 function copyPages() {
   mkdirSync(webroot, { recursive: true });
   for (const file of ['splash.html', 'splash.css']) copyFileSync(join(client, file), join(webroot, file));
+  // Loads the game and shows how far it is.
+  copyFileSync(fileURLToPath(import.meta.resolve('devvit-kotlin-bridge/loader')), join(webroot, 'devvit-loader.js'));
 }
 
 const browser = { bundle: true, platform: 'browser', target: 'es2022', format: 'iife', minify: !watching, logLevel: 'info' };
@@ -26,7 +29,7 @@ const bundles = await Promise.all([
   }),
   context({ ...browser, entryPoints: [join(client, 'splash.ts')], outfile: join(webroot, 'splash.js') }),
   // Reddit's client library, opened to Kotlin.
-  context({ ...browser, entryPoints: [join(root, 'devvit-bridge', 'web', 'devvit-client.ts')], outfile: join(webroot, 'devvit-client.js') }),
+  context({ ...browser, entryPoints: ['devvit-kotlin-bridge/client'], outfile: join(webroot, 'devvit-client.js') }),
 ]);
 
 copyPages();

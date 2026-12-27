@@ -10,7 +10,7 @@
  * The game's side of the first two is TapCounter.kt. Change both together.
  */
 
-import { createRequestListener, logBrowserReport, RequestError } from '../../devvit-bridge/server/index.js';
+import { createRequestListener, logBrowserReport, RequestError } from 'devvit-kotlin-bridge/server';
 
 /** The game sends at most this many at once (`MAX_PER_REQUEST` in TapCounter.kt). */
 const MAX_TAPS = 50;

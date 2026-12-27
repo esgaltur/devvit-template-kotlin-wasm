@@ -27,7 +27,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":devvit-bridge"))
+            implementation(libs.devvit.kotlin.bridge)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.runtime)
@@ -44,8 +44,6 @@ kotlin {
             implementation(libs.kotlinx.coroutines.swing)
         }
         wasmJsMain {
-            // The page's start-up script, next to index.html.
-            resources.srcDir(rootProject.layout.projectDirectory.dir("devvit-bridge/web"))
             dependencies {
                 implementation(libs.kotlinx.browser)
             }
@@ -59,13 +57,13 @@ compose.desktop {
     }
 }
 
-// Reddit serves the web view from webroot/ (devvit.json: post.dir). The splash page and
-// devvit-client.js are added by scripts/build.mjs, so they must survive this.
+// Reddit serves the web view from webroot/ (devvit.json: post.dir). The splash page and the
+// bridge's scripts are added by scripts/build.mjs, so they must survive this.
 fun Sync.intoWebroot() {
     group = "distribution"
     into(rootProject.layout.projectDirectory.dir("webroot"))
     exclude("*.ts", "tsconfig.json", "webpack.config.js", "**/*.map")
-    preserve { include("splash.*", "devvit-client.js") }
+    preserve { include("splash.*", "devvit-*.js") }
 }
 
 tasks.register<Sync>("webroot") {

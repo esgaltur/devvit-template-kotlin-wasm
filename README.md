@@ -42,14 +42,16 @@ To see the game without Reddit, run `npm run desktop`. It opens in a window, and
 | `game/src/desktopMain` | Its start in a window |
 | `src/server/routes.ts` | **The server**, in TypeScript: answers the game, saves with Redis, creates posts |
 | `src/client/` | The splash page: what people see in the feed before they press Play |
-| `devvit-bridge/` | What Kotlin needs inside a Reddit post, see [its guide](devvit-bridge/README.md) |
 | `devvit.json` | The app for Reddit: pages, permissions, menu items |
 
 ## How it fits together
 
 - The feed shows the **splash page**, a few KB. The game (about 11 MB before compression, most of it Compose's drawing
   library) loads only after Play.
-- `devvit-bridge/web/devvit-loader.js` shows the progress, loads files again that do not arrive, and works around things
+- [devvit-kotlin-bridge](https://github.com/esgaltur/devvit-kotlin-bridge) connects Kotlin to Reddit. It is one npm package with
+  the Kotlin library inside, so run `npm install` before Gradle. To update it, change its version in `package.json` and
+  `gradle/libs.versions.toml`.
+- Its `devvit-loader.js` shows the progress, loads files again that do not arrive, and works around things
   that stop Kotlin/Wasm inside Reddit's apps. Problems of players show up in `npx devvit logs <subreddit>`.
 - The game calls the server with `DevvitApi`. Messages are `@Serializable` classes in Kotlin; `TapCounter.kt` and
   `routes.ts` have to agree on them.

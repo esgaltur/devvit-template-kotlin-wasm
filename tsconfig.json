@@ -10,5 +10,5 @@
     "rootDir": ".",
     "outDir": "dist/tsc"
   },
-  "include": ["src/server/**/*", "devvit-bridge/server/**/*", "devvit-bridge/web/**/*.test.ts"]
+  "include": ["src/server/**/*"]
 }

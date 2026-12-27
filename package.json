@@ -10,14 +10,15 @@
     "desktop": "node scripts/gradle.mjs :game:run",
     "typecheck": "tsc --noEmit && tsc -p src/client",
     "test": "npm run typecheck && npm run test:kotlin && npm run test:server",
-    "test:kotlin": "node scripts/gradle.mjs :game:desktopTest :devvit-bridge:jvmTest :devvit-bridge:wasmJsTest",
+    "test:kotlin": "node scripts/gradle.mjs :game:desktopTest",
     "test:server": "tsc && node --test \"dist/tsc/**/*.test.js\"",
     "login": "devvit login",
     "playtest": "devvit playtest",
     "publish-app": "npm test && devvit publish"
   },
   "dependencies": {
-    "@devvit/web": "0.15.8"
+    "@devvit/web": "0.15.8",
+    "devvit-kotlin-bridge": "https://github.com/esgaltur/devvit-kotlin-bridge/releases/download/v0.1.0/devvit-kotlin-bridge-0.1.0.tgz"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
