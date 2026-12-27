@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "kotlin-wasm-game",
+  "post": {
+    "dir": "webroot",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "index.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": true
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on/app/install"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "New Kotlin/Wasm game post",
+        "description": "Adds a post with the game",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/on/menu/new-post"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "npm run build",
+    "dev": "npm run dev"
+  }
+}

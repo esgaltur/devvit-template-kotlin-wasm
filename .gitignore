@@ -1,0 +1,16 @@
+node_modules/
+/dist/
+.env
+
+# Built by npm run build
+/webroot/
+
+.gradle/
+.kotlin/
+/build/
+/*/build/
+kotlin-js-store/
+
+.idea/
+.vscode/
+.DS_Store

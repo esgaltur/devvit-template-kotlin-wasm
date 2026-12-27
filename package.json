@@ -1,0 +1,42 @@
+{
+  "private": true,
+  "name": "kotlin-wasm-game",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "desktop": "node scripts/gradle.mjs :game:run",
+    "typecheck": "tsc --noEmit && tsc -p src/client",
+    "test": "npm run typecheck && npm run test:kotlin && npm run test:server",
+    "test:kotlin": "node scripts/gradle.mjs :game:desktopTest :devvit-bridge:jvmTest :devvit-bridge:wasmJsTest",
+    "test:server": "tsc && node --test \"dist/tsc/**/*.test.js\"",
+    "login": "devvit login",
+    "playtest": "devvit playtest",
+    "publish-app": "npm test && devvit publish"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "devvit": "0.15.8",
+    "esbuild": "^0.28.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "overrides": {
+    "protobufjs": "^7.6.6",
+    "isomorphic-git": "^1.38.8",
+    "ws": "^8.23.0",
+    "semver": "^7.8.6",
+    "tmp": "^0.2.6",
+    "parse5": "^8.1.1",
+    "dot-object": {
+      "glob": "^15.0.5"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
