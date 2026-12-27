@@ -46,6 +46,8 @@ To see the game without Reddit, run `npm run desktop`. It opens in a window, and
 
 ## How it fits together
 
+**[Diagrams of how it all works](docs/HOW_IT_WORKS.md)**: what runs where, the start, a tap, and the build.
+
 - The feed shows the **splash page**, a few KB. The game (about 11 MB before compression, most of it Compose's drawing
   library) loads only after Play.
 - [devvit-kotlin-bridge](https://github.com/esgaltur/devvit-kotlin-bridge) connects Kotlin to Reddit. It is one npm package with
